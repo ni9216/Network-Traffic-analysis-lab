@@ -1,0 +1,41 @@
+filebeat.inputs:
+  - type: filestream
+    id: linux-auth
+    enabled: true
+    paths:
+      - /data/logs/linux/auth.log
+    fields:
+      log_type: linux_auth
+    fields_under_root: true
+
+  - type: filestream
+    id: linux-sudo
+    enabled: true
+    paths:
+      - /data/logs/linux/sudo.log
+    fields:
+      log_type: linux_sudo
+    fields_under_root: true
+
+  - type: filestream
+    id: malware-sim
+    enabled: true
+    paths:
+      - /data/logs/malware/malware.log
+    fields:
+      log_type: malware
+    fields_under_root: true
+
+  - type: filestream
+    id: windows-sim
+    enabled: true
+    paths:
+      - /data/logs/windows/windows-security.csv
+    parsers:
+      - ndjson: ~
+    fields:
+      log_type: windows_security
+    fields_under_root: true
+
+output.logstash:
+  hosts: ["logstash:5044"]
